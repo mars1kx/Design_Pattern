@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+*.log
+logs/
+jest.config.js
+
