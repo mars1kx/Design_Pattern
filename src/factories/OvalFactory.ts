@@ -2,13 +2,18 @@ import { ShapeFactory } from './ShapeFactory.js';
 import { Oval } from '../entities/Oval.js';
 import { Point } from '../entities/Point.js';
 import { OvalValidator } from '../validators/OvalValidator.js';
-import { DataValidator } from '../validators/DataValidator.js';
 import { OVAL_POINTS_COUNT } from '../constants/shapes.js';
 
 export class OvalFactory extends ShapeFactory {
-  createShape(id: string, name: string, data: number[]): Oval {
-    DataValidator.validateArrayLength(data, OVAL_POINTS_COUNT, 'Oval');
+  protected getRequiredDataLength(): number {
+    return OVAL_POINTS_COUNT;
+  }
 
+  protected getShapeName(): string {
+    return 'Oval';
+  }
+
+  protected createShapeInstance(id: string, name: string, data: number[]): Oval {
     const [x1, y1, x2, y2] = data;
 
     const topLeft = new Point(x1, y1, 0);

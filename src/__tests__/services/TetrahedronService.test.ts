@@ -3,12 +3,6 @@ import { Tetrahedron } from '../../entities/Tetrahedron';
 import { Point } from '../../entities/Point';
 
 describe('TetrahedronService', () => {
-  let tetrahedronService: TetrahedronService;
-
-  beforeEach(() => {
-    tetrahedronService = new TetrahedronService();
-  });
-
   describe('calculateVolume', () => {
     it('should calculate volume of unit tetrahedron', () => {
       const tetrahedron = new Tetrahedron(
@@ -19,7 +13,7 @@ describe('TetrahedronService', () => {
         new Point(0, 1, 0),
         new Point(0, 0, 1),
       );
-      const volume = tetrahedronService.calculateVolume(tetrahedron);
+      const volume = TetrahedronService.calculateVolume(tetrahedron);
 
       expect(volume).toBeCloseTo(1 / 6, 5);
       expect(volume).toBeGreaterThan(0);
@@ -34,7 +28,7 @@ describe('TetrahedronService', () => {
         new Point(0, 2, 0),
         new Point(0, 0, 2),
       );
-      const volume = tetrahedronService.calculateVolume(tetrahedron);
+      const volume = TetrahedronService.calculateVolume(tetrahedron);
 
       expect(volume).toBeCloseTo(8 / 6, 5);
       expect(volume).toBeGreaterThan(0);
@@ -49,7 +43,7 @@ describe('TetrahedronService', () => {
         new Point(-1, 1, -1),
         new Point(-1, -1, 1),
       );
-      const volume = tetrahedronService.calculateVolume(tetrahedron);
+      const volume = TetrahedronService.calculateVolume(tetrahedron);
 
       expect(volume).toBeGreaterThan(0);
       expect(Number.isFinite(volume)).toBe(true);
@@ -64,7 +58,7 @@ describe('TetrahedronService', () => {
         new Point(0, 3, 0),
         new Point(1, 1, 3),
       );
-      const volume = tetrahedronService.calculateVolume(tetrahedron);
+      const volume = TetrahedronService.calculateVolume(tetrahedron);
 
       expect(volume).toBeGreaterThan(0);
     });
@@ -80,7 +74,7 @@ describe('TetrahedronService', () => {
         new Point(0, 1, 0),
         new Point(0, 0, 1),
       );
-      const area = tetrahedronService.calculateSurfaceArea(tetrahedron);
+      const area = TetrahedronService.calculateSurfaceArea(tetrahedron);
 
       expect(area).toBeGreaterThan(0);
       expect(Number.isFinite(area)).toBe(true);
@@ -95,7 +89,7 @@ describe('TetrahedronService', () => {
         new Point(0, 2, 0),
         new Point(0, 0, 2),
       );
-      const area = tetrahedronService.calculateSurfaceArea(tetrahedron);
+      const area = TetrahedronService.calculateSurfaceArea(tetrahedron);
 
       expect(area).toBeGreaterThan(0);
       expect(Number.isFinite(area)).toBe(true);
@@ -110,7 +104,7 @@ describe('TetrahedronService', () => {
         new Point(0, 5, 0),
         new Point(2, 2, 5),
       );
-      const area = tetrahedronService.calculateSurfaceArea(tetrahedron);
+      const area = TetrahedronService.calculateSurfaceArea(tetrahedron);
 
       expect(area).toBeGreaterThan(0);
     });
@@ -126,7 +120,7 @@ describe('TetrahedronService', () => {
         new Point(0, 1, 0),
         new Point(0, 0, 1),
       );
-      const result = tetrahedronService.isTetrahedron(tetrahedron);
+      const result = TetrahedronService.isTetrahedron(tetrahedron);
 
       expect(result).toBe(true);
     });
@@ -140,7 +134,7 @@ describe('TetrahedronService', () => {
         new Point(0, 1, 0),
         new Point(1, 1, 0),
       );
-      const result = tetrahedronService.isTetrahedron(tetrahedron);
+      const result = TetrahedronService.isTetrahedron(tetrahedron);
 
       expect(result).toBe(false);
     });
@@ -154,7 +148,7 @@ describe('TetrahedronService', () => {
         new Point(-1, 1, -1),
         new Point(-1, -1, 1),
       );
-      const result = tetrahedronService.isTetrahedron(tetrahedron);
+      const result = TetrahedronService.isTetrahedron(tetrahedron);
 
       expect(result).toBe(true);
     });
@@ -170,7 +164,7 @@ describe('TetrahedronService', () => {
         new Point(0, 2, 0),
         new Point(0, 0, 2),
       );
-      const result = tetrahedronService.isBaseOnCoordinatePlane(tetrahedron);
+      const result = TetrahedronService.isBaseOnCoordinatePlane(tetrahedron);
 
       expect(result.onXY).toBe(true);
       expect(typeof result.onXZ).toBe('boolean');
@@ -186,7 +180,7 @@ describe('TetrahedronService', () => {
         new Point(1, 2, 1),
         new Point(1, 1, 2),
       );
-      const result = tetrahedronService.isBaseOnCoordinatePlane(tetrahedron);
+      const result = TetrahedronService.isBaseOnCoordinatePlane(tetrahedron);
 
       expect(result).toHaveProperty('onXY');
       expect(result).toHaveProperty('onXZ');
@@ -202,7 +196,7 @@ describe('TetrahedronService', () => {
         new Point(3, 1, 2),
         new Point(4, 2, 1),
       );
-      const result = tetrahedronService.isBaseOnCoordinatePlane(tetrahedron);
+      const result = TetrahedronService.isBaseOnCoordinatePlane(tetrahedron);
 
       expect(typeof result.onXY).toBe('boolean');
       expect(typeof result.onXZ).toBe('boolean');
@@ -220,7 +214,7 @@ describe('TetrahedronService', () => {
         new Point(0, 2, 0),
         new Point(0, 0, 2),
       );
-      const result = tetrahedronService.calculateVolumeRatioByPlane(tetrahedron, 'xy', 0.5);
+      const result = TetrahedronService.calculateVolumeRatioByPlane(tetrahedron, 'xy', 0.5);
 
       expect(result).toHaveProperty('ratio');
       expect(result).toHaveProperty('smaller');
@@ -238,8 +232,8 @@ describe('TetrahedronService', () => {
         new Point(0, 3, 0),
         new Point(1, 1, 3),
       );
-      const totalVolume = tetrahedronService.calculateVolume(tetrahedron);
-      const result = tetrahedronService.calculateVolumeRatioByPlane(tetrahedron, 'xy', 1);
+      const totalVolume = TetrahedronService.calculateVolume(tetrahedron);
+      const result = TetrahedronService.calculateVolumeRatioByPlane(tetrahedron, 'xy', 1);
 
       expect(result.smaller + result.larger).toBeCloseTo(totalVolume, 2);
       expect(result.smaller).toBeGreaterThanOrEqual(0);
@@ -255,7 +249,7 @@ describe('TetrahedronService', () => {
         new Point(0, 1, 1),
         new Point(0, 0, 2),
       );
-      const result = tetrahedronService.calculateVolumeRatioByPlane(tetrahedron, 'xy', -5);
+      const result = TetrahedronService.calculateVolumeRatioByPlane(tetrahedron, 'xy', -5);
 
       expect(result.ratio).toBe(0);
       expect(result.smaller).toBe(0);

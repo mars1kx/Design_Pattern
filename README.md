@@ -89,7 +89,11 @@ npm run build
 ### Run Application
 
 ```bash
+# Run Task 1 application (Factory Method pattern demonstration)
 npm start
+
+# Run Task 2 application (Repository, Specification, Observer patterns demonstration)
+npm run start:task2
 ```
 
 ### Run in Development Mode
@@ -146,3 +150,91 @@ Example:
 0 0 0 1 0 0 0 1 0 0 0 1
 -1 -1 -1 1 -1 -1 -1 1 -1 -1 -1 1
 ```
+
+## Task 2 - Additional Patterns
+
+### Implemented Patterns
+
+#### 1. **Repository Pattern** (`ShapeRepository`)
+- Centralized storage for all geometric shapes
+- Methods: `add()`, `remove()`, `getById()`, `getAll()`, `find()`, `sort()`, `count()`, `clear()`
+- Automatic integration with Warehouse (Observer pattern)
+
+#### 2. **Specification Pattern** (Search & Query)
+Flexible search criteria for finding shapes:
+- **`IdSpecification`** - search by ID
+- **`NameSpecification`** - search by name
+- **`FirstQuadrantSpecification`** - find shapes in the first quadrant/octant
+- **`AreaRangeSpecification`** - find ovals with area in a range
+- **`VolumeRangeSpecification`** - find tetrahedrons with volume in a range
+- **`DistanceFromOriginSpecification`** - find shapes by distance from origin
+- **Composite Specifications**: `and()`, `or()`, `not()` - combine criteria
+
+Example:
+```typescript
+const inQuadrant = new FirstQuadrantSpecification();
+const areaRange = new AreaRangeSpecification(10, 50);
+const combined = inQuadrant.and(areaRange); // Find shapes in first quadrant with area 10-50
+const results = repository.find(combined);
+```
+
+#### 3. **Comparator Pattern** (Sorting)
+Sort shapes by various criteria:
+- **`IdComparator`** - sort by ID (alphabetically)
+- **`NameComparator`** - sort by name (alphabetically)
+- **`FirstPointXComparator`** - sort by X coordinate of the first point
+- **`FirstPointYComparator`** - sort by Y coordinate of the first point
+
+Example:
+```typescript
+const sorted = repository.sort(new IdComparator());
+```
+
+#### 4. **Observer Pattern** (Change Tracking)
+Automatic metric recalculation when shapes are modified:
+- Shapes implement `IObservable` interface
+- Warehouse implements `IObserver` interface
+- When a shape is updated (e.g., `oval.updatePoints()`), the Warehouse is automatically notified
+- Warehouse recalculates and stores updated metrics (area, perimeter, volume, surface area)
+
+Example:
+```typescript
+oval.updatePoints(new Point(0, 8), new Point(8, 0));
+// Warehouse automatically recalculates and stores new area and perimeter
+```
+
+#### 5. **Singleton Pattern** (Warehouse)
+- `Warehouse` ensures only one instance exists
+- Centralized storage for all shape metrics
+- Access via `Warehouse.getInstance()`
+
+### Mutable Shapes
+
+Shapes now support updates with automatic validation:
+
+**Oval:**
+- `updatePoints(topLeft, bottomRight)` - update both points
+- `updateTopLeft(point)` - update top-left point
+- `updateBottomRight(point)` - update bottom-right point
+
+**Tetrahedron:**
+- `updateVertices(v1, v2, v3, v4)` - update all vertices
+- `updateVertex1(point)`, `updateVertex2(point)`, etc. - update individual vertices
+
+All updates trigger:
+1. Geometric validation
+2. Observer notification
+3. Automatic metric recalculation in Warehouse
+
+### Running Task 2 Demonstration
+
+```bash
+npm run build
+npm run start:task2
+```
+
+This will demonstrate:
+- Adding shapes to repository
+- Searching with specifications
+- Sorting with comparators
+- Updating shapes and observing automatic metric recalculation

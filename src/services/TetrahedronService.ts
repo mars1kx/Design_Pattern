@@ -4,7 +4,7 @@ import { TetrahedronValidator } from '../validators/TetrahedronValidator.js';
 import { EPSILON } from '../constants/shapes.js';
 
 export class TetrahedronService {
-  calculateVolume(tetrahedron: Tetrahedron): number {
+  static calculateVolume(tetrahedron: Tetrahedron): number {
     const {
       vertex1: v1, vertex2: v2, vertex3: v3, vertex4: v4,
     } = tetrahedron;
@@ -35,15 +35,15 @@ export class TetrahedronService {
     return volume;
   }
 
-  calculateSurfaceArea(tetrahedron: Tetrahedron): number {
+  static calculateSurfaceArea(tetrahedron: Tetrahedron): number {
     const {
       vertex1: v1, vertex2: v2, vertex3: v3, vertex4: v4,
     } = tetrahedron;
 
-    const area1 = this.calculateTriangleArea(v1, v2, v3);
-    const area2 = this.calculateTriangleArea(v1, v2, v4);
-    const area3 = this.calculateTriangleArea(v1, v3, v4);
-    const area4 = this.calculateTriangleArea(v2, v3, v4);
+    const area1 = TetrahedronService.calculateTriangleArea(v1, v2, v3);
+    const area2 = TetrahedronService.calculateTriangleArea(v1, v2, v4);
+    const area3 = TetrahedronService.calculateTriangleArea(v1, v3, v4);
+    const area4 = TetrahedronService.calculateTriangleArea(v2, v3, v4);
 
     const surfaceArea = area1 + area2 + area3 + area4;
     TetrahedronValidator.validateSurfaceArea(surfaceArea);
@@ -51,7 +51,7 @@ export class TetrahedronService {
     return surfaceArea;
   }
 
-  private calculateTriangleArea(p1: Point, p2: Point, p3: Point): number {
+  private static calculateTriangleArea(p1: Point, p2: Point, p3: Point): number {
     const a = {
       x: p2.x - p1.x,
       y: p2.y - p1.y,
@@ -76,7 +76,7 @@ export class TetrahedronService {
     return magnitude / 2;
   }
 
-  isTetrahedron(tetrahedron: Tetrahedron): boolean {
+  static isTetrahedron(tetrahedron: Tetrahedron): boolean {
     try {
       TetrahedronValidator.validateTetrahedron(
         tetrahedron.vertex1,
@@ -90,7 +90,7 @@ export class TetrahedronService {
     }
   }
 
-  isBaseOnCoordinatePlane(tetrahedron: Tetrahedron): {
+  static isBaseOnCoordinatePlane(tetrahedron: Tetrahedron): {
     onXY: boolean;
     onXZ: boolean;
     onYZ: boolean;
@@ -101,14 +101,14 @@ export class TetrahedronService {
 
     const vertices = [v1, v2, v3, v4];
 
-    const onXY = this.countPointsOnPlane(vertices, 'z') >= 3;
-    const onXZ = this.countPointsOnPlane(vertices, 'y') >= 3;
-    const onYZ = this.countPointsOnPlane(vertices, 'x') >= 3;
+    const onXY = TetrahedronService.countPointsOnPlane(vertices, 'z') >= 3;
+    const onXZ = TetrahedronService.countPointsOnPlane(vertices, 'y') >= 3;
+    const onYZ = TetrahedronService.countPointsOnPlane(vertices, 'x') >= 3;
 
     return { onXY, onXZ, onYZ };
   }
 
-  private countPointsOnPlane(points: Point[], coordinate: 'x' | 'y' | 'z'): number {
+  private static countPointsOnPlane(points: Point[], coordinate: 'x' | 'y' | 'z'): number {
     const values = points.map((p) => p[coordinate]);
     const uniqueValues = new Set<number>();
 
@@ -147,12 +147,12 @@ export class TetrahedronService {
     return Math.max(...Array.from(valueCounts.values()));
   }
 
-  calculateVolumeRatioByPlane(
+  static calculateVolumeRatioByPlane(
     tetrahedron: Tetrahedron,
     plane: 'xy' | 'xz' | 'yz',
     planeOffset: number,
   ): { ratio: number; smaller: number; larger: number } {
-    const totalVolume = this.calculateVolume(tetrahedron);
+    const totalVolume = TetrahedronService.calculateVolume(tetrahedron);
     const {
       vertex1: v1, vertex2: v2, vertex3: v3, vertex4: v4,
     } = tetrahedron;

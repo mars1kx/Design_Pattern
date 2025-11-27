@@ -13,7 +13,7 @@ describe('TetrahedronFactory', () => {
   describe('createShape', () => {
     it('should create valid tetrahedron from correct data', () => {
       const data = [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1];
-      const tetrahedron = factory.createShape('tetra-1', 'Unit Tetrahedron', data);
+      const tetrahedron = factory.createShape('tetra-1', 'Unit Tetrahedron', data) as Tetrahedron;
 
       expect(tetrahedron).toBeInstanceOf(Tetrahedron);
       expect(tetrahedron.id).toBe('tetra-1');
@@ -26,7 +26,7 @@ describe('TetrahedronFactory', () => {
 
     it('should create tetrahedron with negative coordinates', () => {
       const data = [-1, -1, -1, 1, -1, -1, -1, 1, -1, -1, -1, 1];
-      const tetrahedron = factory.createShape('tetra-2', 'Negative', data);
+      const tetrahedron = factory.createShape('tetra-2', 'Negative', data) as Tetrahedron;
 
       expect(tetrahedron).toBeInstanceOf(Tetrahedron);
       expect(tetrahedron.vertex1.x).toBe(-1);
@@ -35,7 +35,7 @@ describe('TetrahedronFactory', () => {
 
     it('should create tetrahedron with floating point coordinates', () => {
       const data = [0.5, 0.5, 0.5, 1.5, 0.5, 0.5, 0.5, 1.5, 0.5, 0.5, 0.5, 1.5];
-      const tetrahedron = factory.createShape('tetra-3', 'Float', data);
+      const tetrahedron = factory.createShape('tetra-3', 'Float', data) as Tetrahedron;
 
       expect(tetrahedron).toBeInstanceOf(Tetrahedron);
       expect(tetrahedron.vertex1.x).toBeCloseTo(0.5);

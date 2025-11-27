@@ -13,7 +13,7 @@ describe('OvalFactory', () => {
   describe('createShape', () => {
     it('should create valid oval from correct data', () => {
       const data = [0, 4, 6, 0];
-      const oval = factory.createShape('oval-1', 'Test Oval', data);
+      const oval = factory.createShape('oval-1', 'Test Oval', data) as Oval;
 
       expect(oval).toBeInstanceOf(Oval);
       expect(oval.id).toBe('oval-1');
@@ -26,7 +26,7 @@ describe('OvalFactory', () => {
 
     it('should create oval with negative coordinates', () => {
       const data = [-5, 5, 5, -5];
-      const oval = factory.createShape('oval-2', 'Circle', data);
+      const oval = factory.createShape('oval-2', 'Circle', data) as Oval;
 
       expect(oval).toBeInstanceOf(Oval);
       expect(oval.topLeft.x).toBe(-5);
@@ -35,7 +35,7 @@ describe('OvalFactory', () => {
 
     it('should create oval with floating point coordinates', () => {
       const data = [1.5, 3.5, 4.5, 0.5];
-      const oval = factory.createShape('oval-3', 'Small', data);
+      const oval = factory.createShape('oval-3', 'Small', data) as Oval;
 
       expect(oval).toBeInstanceOf(Oval);
       expect(oval.topLeft.x).toBeCloseTo(1.5);

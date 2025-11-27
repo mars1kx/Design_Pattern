@@ -1,9 +1,20 @@
 import { Shape } from '../entities/Shape.js';
+import { DataValidator } from '../validators/DataValidator.js';
 
 export abstract class ShapeFactory {
-  abstract createShape(id: string, name: string, data: number[]): Shape;
+  protected abstract getRequiredDataLength(): number;
 
-  protected generateId(): string {
-    return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+  protected abstract getShapeName(): string;
+
+  protected abstract createShapeInstance(id: string, name: string, data: number[]): Shape;
+
+  createShape(id: string, name: string, data: number[]): Shape {
+    DataValidator.validateArrayLength(
+      data,
+      this.getRequiredDataLength(),
+      this.getShapeName(),
+    );
+
+    return this.createShapeInstance(id, name, data);
   }
 }
