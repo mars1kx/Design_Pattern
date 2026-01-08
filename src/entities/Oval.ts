@@ -1,33 +1,22 @@
-import { Shape } from './Shape.js';
-import { Point } from './Point.js';
-import { OvalValidator } from '../validators/OvalValidator.js';
+import { Shape } from "./Shape";
+import { IRenderer } from "../bridge/IRenderer";
+import { IShapeVisitor } from "../visitor/IShapeVisitor";
 
 export class Oval extends Shape {
-  constructor(
-    id: string,
-    name: string,
-    public topLeft: Point,
-    public bottomRight: Point,
-  ) {
-    super(id, name);
-  }
+    public radiusX: number;
+    public radiusY: number;
 
-  updatePoints(topLeft: Point, bottomRight: Point): void {
-    OvalValidator.validateOval(topLeft, bottomRight);
-    this.topLeft = topLeft;
-    this.bottomRight = bottomRight;
-    this.notify();
-  }
+    constructor(renderer: IRenderer, radiusX: number, radiusY: number) {
+        super(renderer);
+        this.radiusX = radiusX;
+        this.radiusY = radiusY;
+    }
 
-  updateTopLeft(topLeft: Point): void {
-    this.updatePoints(topLeft, this.bottomRight);
-  }
+    draw(): void {
+        this.renderer.renderShape("Oval", `Radius X: ${this.radiusX}, Radius Y: ${this.radiusY}`);
+    }
 
-  updateBottomRight(bottomRight: Point): void {
-    this.updatePoints(this.topLeft, bottomRight);
-  }
-
-  toString(): string {
-    return `Oval[${this.id}](${this.topLeft.toString()}, ${this.bottomRight.toString()})`;
-  }
+    accept(visitor: IShapeVisitor): void {
+        visitor.visitOval(this);
+    }
 }

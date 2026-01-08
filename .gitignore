@@ -1,8 +1,1 @@
-node_modules/
-dist/
-coverage/
-*.log
-logs/
-.env
-.DS_Store
-
+node_modules
